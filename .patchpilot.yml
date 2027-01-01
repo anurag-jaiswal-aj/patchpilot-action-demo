@@ -1,0 +1,11 @@
+max_files_touched: 2
+max_lines_changed: 40
+max_lines_deleted: 15
+flaky_check_runs: 2
+enable_cross_model_audit: true
+strict_audit: false
+require_approval_paths:
+  - "src/auth/**"
+  - "migrations/**"
+forbidden_paths:
+  - ".github/**"
