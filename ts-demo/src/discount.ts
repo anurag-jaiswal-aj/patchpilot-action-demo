@@ -12,7 +12,7 @@ export interface BulkDiscountOptions {
 export function computeBulkTotalCents(options: BulkDiscountOptions): number {
   const { unitPriceCents, quantity, threshold, discountRate } = options;
   const subtotal = unitPriceCents * quantity;
-  if (quantity > threshold) {
+  if (quantity >= threshold) {
     return Math.round(subtotal * (1 - discountRate));
   }
   return subtotal;
