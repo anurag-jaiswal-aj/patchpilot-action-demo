@@ -11,6 +11,6 @@ def apply_bulk_discount(
         raise ValueError("threshold must be non-negative and discount_pct in [0, 100]")
 
     subtotal = unit_price_cents * quantity
-    if quantity > threshold:
+    if quantity >= threshold:
         return subtotal - (subtotal * discount_pct) // 100
     return subtotal
