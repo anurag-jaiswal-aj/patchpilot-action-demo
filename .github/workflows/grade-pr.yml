@@ -1,0 +1,36 @@
+name: PatchPilot PR Verification Gate
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "PR number to grade"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  grade-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - uses: anurag-jaiswal-aj/patchpilot@v1
+        with:
+          mode: "grade-pr"
+          pr-number: ${{ inputs.pr_number || '' }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          test-command: "pytest -q"
+          regression-command: "pytest -q"
+          flaky-check: "true"
+          fail-on-needs-approval: "false"
